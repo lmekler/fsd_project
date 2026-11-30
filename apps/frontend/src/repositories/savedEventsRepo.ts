@@ -1,4 +1,4 @@
-import type { SavedEventWithDetails } from "@shared/types/event";
+import type { SavedEventWithDetails } from "../types/event";
 import { BASE_URL, readJson } from "./apiHandler";
 
 export const savedEventsRepo = {

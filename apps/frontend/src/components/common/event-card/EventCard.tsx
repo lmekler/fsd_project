@@ -27,7 +27,7 @@ export function EventCard({ event }: EventCardProps) {
         <span className="event-location">{event.location.address}</span>
         <br></br>
         <span className="event-ticket-price">
-          {event.isFree ? "Free" : "$" + event.price}
+          {event.price === 0 ? "Free" : "$" + event.price}
         </span>
       </p>
     </article>
