@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import dropdown from "../../../../data/dropdown.json";
-import { provinces } from "@shared/types/province";
+import { provinces } from "../../../../types/province";
 import type { NewEventInput } from "../../../../types/event";
 import Button from "../../../common/button/Button";
 import {

@@ -1,4 +1,4 @@
-import type { Location } from "@shared/types/event";
+import type { Location } from "../../../types/event";
 
 interface EventArticleProps {
   title: string;
