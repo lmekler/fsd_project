@@ -1,4 +1,4 @@
-import type { CreateOrganizer, Organizer } from "@shared/types/organizer";
+import type { CreateOrganizer, Organizer } from "../types/organizer";
 import { organizerRepository } from "../repositories/organizerRepository";
 
 function validateOrganizer(

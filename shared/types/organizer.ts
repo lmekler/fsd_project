@@ -1,4 +1,4 @@
-import type { Location } from "./Event";
+import type { Location } from "./event";
 
 export interface Organizer {
   id: number;
