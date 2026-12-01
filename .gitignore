@@ -25,5 +25,3 @@ dist-ssr
 
 # Secrets
 .env
-.env.development
-.env.production
