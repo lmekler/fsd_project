@@ -9,8 +9,15 @@ import savedEventRoutes from "./api/routes/savedEventsRoutes";
 import organizerRoutes from "./api/routes/organizerRoutes";
 
 import { eventRoutes } from "./api/routes/eventRoutes";
+import { clerkMiddleware } from "@clerk/express";
 
 const app = express();
+
+const frontendUrl = process.env.FRONTEND_URL;
+
+if (!frontendUrl) {
+  throw new Error("FRONTEND_URL is required");
+}
 
 // Logging
 app.use(morgan("combined"));
@@ -20,6 +27,13 @@ app.use(cors(corsOptions));
 
 // JSON parser
 app.use(express.json());
+
+// Clerk Middleware
+app.use(
+    clerkMiddleware({
+        authorizedParties: [frontendUrl]
+    })
+);
 
 // Routes
 app.use("/saved-events", savedEventRoutes);
