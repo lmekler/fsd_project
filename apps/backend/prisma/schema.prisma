@@ -66,7 +66,7 @@ model Event {
 }
 
 model User {
-  id           String  @id
+  id String @id
 
   events     SavedEvent[]
   organizers Organizer?
