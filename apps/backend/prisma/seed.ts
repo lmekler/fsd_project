@@ -3,14 +3,11 @@ import { prisma } from "../src/db/prisma";
 
 const locations = historicalData.locations
 const events = historicalData.events;
-const savedEvents = historicalData.savedEvents;
 const organizers = historicalData.organizers;
-const users = historicalData.users;
 
 async function main() {
     await prisma.$transaction(async (tx) => {
         await tx.savedEvent.deleteMany();
-        await tx.user.deleteMany();
         await tx.event.deleteMany();
         await tx.organizer.deleteMany();
         await tx.location.deleteMany();
@@ -56,26 +53,6 @@ async function main() {
             isFeatured: event.isFeatured,
             tags: event.tags,
             locationId: event.locationId
-          }})
-        }
-
-        for (const user of users) {
-          await tx.user.create({ data: {
-            id: user.id,
-            userName: user.userName,
-            firstName: user.firstName,
-            lastName: user.lastName,
-            email: user.email,
-            passwordHash: user.passwordHash,
-            image: user.image
-          }})
-        }
-
-        for (const savedEvent of savedEvents) {
-          await tx.savedEvent.create({ data: {
-            savedEventId: savedEvent.savedEventId,
-            userId: savedEvent.userId,
-            eventId: savedEvent.eventId
           }})
         }
 
