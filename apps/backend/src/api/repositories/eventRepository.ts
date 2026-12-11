@@ -62,12 +62,18 @@ export const eventRepository = {
     return event ? toEvent(event) : null;
   },
 
-  async add(input: NewEventInput): Promise<Event> {
+  async add(input: NewEventInput, userId: string): Promise<Event> {
+    const organizer = await organizerRepository.getById(userId);
+
+    if (!organizer) {
+      throw new Error("Organizer not found");
+    }
+
     const location = await locationRepository.getOrCreate(input.location);
 
     const event = await prisma.event.create({
       data: {
-        organizerId: 1, // temporary organizer id given to all events until we add users
+        organizerId: organizer.id,
         title: input.title,
         description: input.description ?? null,
         category: input.category ?? null,
@@ -84,17 +90,36 @@ export const eventRepository = {
     return toEvent(event);
   },
 
-  async remove(id: number): Promise<boolean> {
+  async remove(id: number, userId: string): Promise<boolean> {
+    const organizer = await organizerRepository.getById(userId);
+
+    if (!organizer) {
+      throw new Error("Organizer not found");
+    }
+
     const result = await prisma.$transaction(async (tx) => {
+      const event = await tx.event.findFirst({
+        where: {
+          id,
+          organizerId: organizer.id,
+        },
+      });
+
+      if (!event) {
+        return false;
+      }
+
       await tx.savedEvent.deleteMany({
         where: { eventId: id },
       });
 
-      return tx.event.deleteMany({
+      await tx.event.delete({
         where: { id },
       });
+
+      return true;
     });
 
-    return result.count > 0;
+    return result;
   },
 };
