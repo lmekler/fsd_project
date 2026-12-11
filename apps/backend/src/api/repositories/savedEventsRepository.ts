@@ -15,7 +15,7 @@ const savedEventWithDetailsInclude = {
 
 export const savedEventsRepository = {
   async getAllWithDetailsByUser(
-    userId: number,
+    userId: string,
   ): Promise<DbSavedEventWithDetails[]> {
     return prisma.savedEvent.findMany({
       where: { userId },
@@ -23,7 +23,7 @@ export const savedEventsRepository = {
     });
   },
 
-  async add(userId: number, eventId: number): Promise<DbSavedEventWithDetails> {
+  async add(userId: string, eventId: number): Promise<DbSavedEventWithDetails> {
     try {
       return await prisma.savedEvent.create({
         data: { userId, eventId },
@@ -42,7 +42,7 @@ export const savedEventsRepository = {
     }
   },
 
-  async remove(userId: number, savedEventId: number): Promise<boolean> {
+  async remove(userId: string, savedEventId: number): Promise<boolean> {
     const { count } = await prisma.savedEvent.deleteMany({
       where: { savedEventId, userId },
     });
