@@ -4,38 +4,7 @@ import Joi from "joi";
 const MAX_INT = 2147483647;
 
 export const savedEventSchemas = {
-    getByUser: {
-        params: Joi.object({
-            userId: Joi.number()
-                .integer()
-                .positive()
-                .max(MAX_INT)
-                .required()
-                .messages({
-                    "any.required": "User ID is required",
-                    "number.base": "User ID must be a number",
-                    "number.integer": "User ID must be an integer",
-                    "number.positive": "User ID must be a positive number",
-                    "number.max": "User ID is too large",
-                }),
-        }).required(),
-    },
-
     add: {
-        params: Joi.object({
-            userId: Joi.number()
-                .integer()
-                .positive()
-                .max(MAX_INT)
-                .required()
-                .messages({
-                    "any.required": "User ID is required",
-                    "number.base": "User ID must be a number",
-                    "number.integer": "User ID must be an integer",
-                    "number.positive": "User ID must be a positive number",
-                    "number.max": "User ID is too large",
-                }),
-        }).required(),
         body: Joi.object({
             eventId: Joi.number()
                 .integer()
@@ -54,18 +23,6 @@ export const savedEventSchemas = {
 
     remove: {
         params: Joi.object({
-            userId: Joi.number()
-                .integer()
-                .positive()
-                .max(MAX_INT)
-                .required()
-                .messages({
-                    "any.required": "User ID is required",
-                    "number.base": "User ID must be a number",
-                    "number.integer": "User ID must be an integer",
-                    "number.positive": "User ID must be a positive number",
-                    "number.max": "User ID is too large",
-                }),
             savedEventId: Joi.number()
                 .integer()
                 .positive()

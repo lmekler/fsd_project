@@ -3,6 +3,7 @@ import type { SavedEventWithDetails } from "@shared/types/event";
 import { savedEventsService } from "../services/savedEventsService";
 import { successResponse } from "../models/responseModel";
 import { HTTP_STATUS } from "../constants/httpConstants";
+import { getUserId } from "../utils/getUserId";
 
 export async function getAllByUser(
   req: Request,
@@ -10,7 +11,7 @@ export async function getAllByUser(
   next: NextFunction,
 ): Promise<void> {
   try {
-    const userId: number = Number(req.params.userId);
+    const userId: string = getUserId(req);
     const savedEvents: SavedEventWithDetails[] =
       await savedEventsService.getAllByUser(userId);
 
@@ -26,7 +27,7 @@ export async function add(
   next: NextFunction,
 ): Promise<void> {
   try {
-    const userId: number = Number(req.params.userId);
+    const userId: string = getUserId(req);
     const { eventId } = req.body as { eventId: number };
     const createdEvent: SavedEventWithDetails = await savedEventsService.add(
       userId,
@@ -47,7 +48,7 @@ export async function remove(
   next: NextFunction,
 ): Promise<void> {
   try {
-    const userId: number = Number(req.params.userId);
+    const userId: string = getUserId(req);
     const savedEventId: number = Number(req.params.savedEventId);
     await savedEventsService.remove(userId, savedEventId);
 

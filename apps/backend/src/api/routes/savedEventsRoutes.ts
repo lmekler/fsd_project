@@ -7,21 +7,20 @@ const router = Router();
 
 // GET
 router.get(
-    "/:userId",
-    validateRequest(savedEventSchemas.getByUser),
+    "/",
     savedEventsController.getAllByUser
 )
 
 // POST
 router.post(
-    "/:userId",
+    "/",
     validateRequest(savedEventSchemas.add),
     savedEventsController.add
 );
 
 // DELETE
 router.delete(
-    "/:userId/:savedEventId",
+    "/:savedEventId",
     validateRequest(savedEventSchemas.remove),
     savedEventsController.remove
 )

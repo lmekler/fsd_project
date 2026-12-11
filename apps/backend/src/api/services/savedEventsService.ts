@@ -42,21 +42,21 @@ function toSavedEventWithDetails(
 
 // Service Functions
 export const savedEventsService = {
-  async getAllByUser(userId: number): Promise<SavedEventWithDetails[]> {
+  async getAllByUser(userId: string): Promise<SavedEventWithDetails[]> {
     const savedEvents: DbSavedEventWithDetails[] =
       await savedEventsRepository.getAllWithDetailsByUser(userId);
 
     return savedEvents.map(toSavedEventWithDetails);
   },
 
-  async add(userId: number, eventId: number): Promise<SavedEventWithDetails> {
+  async add(userId: string, eventId: number): Promise<SavedEventWithDetails> {
     const createdEvent: DbSavedEventWithDetails =
       await savedEventsRepository.add(userId, eventId);
 
     return toSavedEventWithDetails(createdEvent);
   },
 
-  async remove(userId: number, savedEventId: number): Promise<void> {
+  async remove(userId: string, savedEventId: number): Promise<void> {
     const removedEvent: boolean = await savedEventsRepository.remove(
       userId,
       savedEventId,
