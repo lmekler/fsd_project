@@ -36,7 +36,7 @@ app.use(
 );
 
 // Routes
-app.use("/saved-events", savedEventRoutes);
+app.use("/api/saved-events", savedEventRoutes);
 app.use("/api/organizers", organizerRoutes);
 app.use("/api/events", eventRoutes);
 

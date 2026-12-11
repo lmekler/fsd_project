@@ -1,4 +1,4 @@
-import { DbOrganizer } from "./organizer";
+import { DbOrganizer } from "./dbOrganizer";
 
 export type DbEvent = {
   id: number;
@@ -35,9 +35,9 @@ export type DbSavedEvent = {
 
 // Includes the database relations for organizer and location
 export type DbEventWithRelations = DbEvent & {
-  organizer: DbOrganizer;
+  organizer: DbOrganizer & { location: DbLocation };
   location: DbLocation;
-}
+};
 
 // Attaching complete DbEvent Entry in Saved Event DB entry
 export type DbSavedEventWithDetails = DbSavedEvent & {
