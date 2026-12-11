@@ -45,7 +45,7 @@ export interface Location {
 
 export interface SavedEvent {
   savedEventId: number;
-  userId: number;
+  userId: string;
   eventId: number;
 }
 
