@@ -37,8 +37,8 @@ model Organizer {
 
   events Event[]
 
-  createdById String?
-  createdBy   User?   @relation(fields: [createdById], references: [id])
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id])
 }
 
 model Event {
