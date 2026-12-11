@@ -1,24 +1,34 @@
 import { useCallback, useEffect, useState } from "react";
+import { useAuth } from "@clerk/react";
 import type { SavedEventWithDetails } from "../types/event";
 import { savedEventsService } from "../services/savedEventsService";
 
-export function useSavedEvents(userId: number | undefined) {
+export function useSavedEvents() {
+  // Use Clerk's Auth
+  const { isLoaded, isSignedIn, getToken } = useAuth();
+
   // Set States
   const [savedEvents, setSavedEvents] = useState<SavedEventWithDetails[]>([]);
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [categoryFilters, setCategoryFilters] = useState<string>("");
 
   useEffect(() => {
-    if (userId === undefined) {
+    if (!isLoaded) return;
+
+    if (!isSignedIn) {
       setSavedEvents([]);
       return;
     }
 
-    savedEventsService
-      .getByUser(userId)
-      .then(setSavedEvents)
-      .catch(console.error);
-  }, [userId]);
+    async function load(): Promise<void> {
+      const token: string | null = await getToken();
+
+      if (!token) return;
+      setSavedEvents(await savedEventsService.getByUser(token));
+    }
+
+    load().catch(console.error);
+  }, [isLoaded, isSignedIn, getToken]);
 
   const filteredSavedEvents = savedEventsService.filterSavedEvents(
     savedEvents,
@@ -28,11 +38,12 @@ export function useSavedEvents(userId: number | undefined) {
 
   const addSavedEvent = useCallback(
     async (eventId: number): Promise<void> => {
-      if (userId === undefined) return;
-
       try {
+        const token: string | null = await getToken();
+        if (!token) return;
+
         const saved: SavedEventWithDetails = await savedEventsService.add(
-          userId,
+          token,
           eventId,
         );
 
@@ -52,7 +63,7 @@ export function useSavedEvents(userId: number | undefined) {
         console.error(err);
       }
     },
-    [userId],
+    [getToken],
   );
 
   const isSaved = useCallback(
@@ -62,10 +73,11 @@ export function useSavedEvents(userId: number | undefined) {
 
   const removeSavedEvent = useCallback(
     async (savedEventId: number): Promise<void> => {
-      if (userId === undefined) return;
-
       try {
-        await savedEventsService.remove(userId, savedEventId);
+        const token: string | null = await getToken();
+        if (!token) return;
+
+        await savedEventsService.remove(token, savedEventId);
         setSavedEvents((prev) =>
           prev.filter((item) => item.savedEventId !== savedEventId),
         );
@@ -73,10 +85,12 @@ export function useSavedEvents(userId: number | undefined) {
         console.error(err);
       }
     },
-    [userId],
+    [getToken],
   );
 
   return {
+    isLoaded,
+    isSignedIn,
     savedEvents,
     filteredSavedEvents,
     setSearchTerm,
