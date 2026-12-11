@@ -3,7 +3,7 @@ import express from "express";
 import morgan from "morgan";
 import cors from "cors";
 
-import corsOptions from "../config/cors";
+import corsOptions, { allowedOrigins } from "../config/cors";
 import errorHandler from "./api/middleware/errorHandler";
 import savedEventRoutes from "./api/routes/savedEventsRoutes";
 import organizerRoutes from "./api/routes/organizerRoutes";
@@ -24,6 +24,13 @@ app.use(morgan("combined"));
 
 // CORS
 app.use(cors(corsOptions));
+
+// Clerk
+app.use(
+    clerkMiddleware({
+        authorizedParties: allowedOrigins.length ? allowedOrigins : ["http://localhost:5173"]
+    })
+)
 
 // JSON parser
 app.use(express.json());
