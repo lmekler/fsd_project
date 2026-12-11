@@ -29,25 +29,23 @@ export type AggregateSavedEvent = {
 export type SavedEventAvgAggregateOutputType = {
   savedEventId: number | null
   eventId: number | null
-  userId: number | null
 }
 
 export type SavedEventSumAggregateOutputType = {
   savedEventId: number | null
   eventId: number | null
-  userId: number | null
 }
 
 export type SavedEventMinAggregateOutputType = {
   savedEventId: number | null
   eventId: number | null
-  userId: number | null
+  userId: string | null
 }
 
 export type SavedEventMaxAggregateOutputType = {
   savedEventId: number | null
   eventId: number | null
-  userId: number | null
+  userId: string | null
 }
 
 export type SavedEventCountAggregateOutputType = {
@@ -61,13 +59,11 @@ export type SavedEventCountAggregateOutputType = {
 export type SavedEventAvgAggregateInputType = {
   savedEventId?: true
   eventId?: true
-  userId?: true
 }
 
 export type SavedEventSumAggregateInputType = {
   savedEventId?: true
   eventId?: true
-  userId?: true
 }
 
 export type SavedEventMinAggregateInputType = {
@@ -178,7 +174,7 @@ export type SavedEventGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type SavedEventGroupByOutputType = {
   savedEventId: number
   eventId: number
-  userId: number
+  userId: string
   _count: SavedEventCountAggregateOutputType | null
   _avg: SavedEventAvgAggregateOutputType | null
   _sum: SavedEventSumAggregateOutputType | null
@@ -207,7 +203,7 @@ export type SavedEventWhereInput = {
   NOT?: Prisma.SavedEventWhereInput | Prisma.SavedEventWhereInput[]
   savedEventId?: Prisma.IntFilter<"SavedEvent"> | number
   eventId?: Prisma.IntFilter<"SavedEvent"> | number
-  userId?: Prisma.IntFilter<"SavedEvent"> | number
+  userId?: Prisma.StringFilter<"SavedEvent"> | string
   event?: Prisma.XOR<Prisma.EventScalarRelationFilter, Prisma.EventWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
@@ -227,7 +223,7 @@ export type SavedEventWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.SavedEventWhereInput[]
   NOT?: Prisma.SavedEventWhereInput | Prisma.SavedEventWhereInput[]
   eventId?: Prisma.IntFilter<"SavedEvent"> | number
-  userId?: Prisma.IntFilter<"SavedEvent"> | number
+  userId?: Prisma.StringFilter<"SavedEvent"> | string
   event?: Prisma.XOR<Prisma.EventScalarRelationFilter, Prisma.EventWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "savedEventId" | "userId_eventId">
@@ -249,7 +245,7 @@ export type SavedEventScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SavedEventScalarWhereWithAggregatesInput | Prisma.SavedEventScalarWhereWithAggregatesInput[]
   savedEventId?: Prisma.IntWithAggregatesFilter<"SavedEvent"> | number
   eventId?: Prisma.IntWithAggregatesFilter<"SavedEvent"> | number
-  userId?: Prisma.IntWithAggregatesFilter<"SavedEvent"> | number
+  userId?: Prisma.StringWithAggregatesFilter<"SavedEvent"> | string
 }
 
 export type SavedEventCreateInput = {
@@ -260,7 +256,7 @@ export type SavedEventCreateInput = {
 export type SavedEventUncheckedCreateInput = {
   savedEventId?: number
   eventId: number
-  userId: number
+  userId: string
 }
 
 export type SavedEventUpdateInput = {
@@ -271,13 +267,13 @@ export type SavedEventUpdateInput = {
 export type SavedEventUncheckedUpdateInput = {
   savedEventId?: Prisma.IntFieldUpdateOperationsInput | number
   eventId?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type SavedEventCreateManyInput = {
   savedEventId?: number
   eventId: number
-  userId: number
+  userId: string
 }
 
 export type SavedEventUpdateManyMutationInput = {
@@ -287,7 +283,7 @@ export type SavedEventUpdateManyMutationInput = {
 export type SavedEventUncheckedUpdateManyInput = {
   savedEventId?: Prisma.IntFieldUpdateOperationsInput | number
   eventId?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type SavedEventListRelationFilter = {
@@ -301,7 +297,7 @@ export type SavedEventOrderByRelationAggregateInput = {
 }
 
 export type SavedEventUserIdEventIdCompoundUniqueInput = {
-  userId: number
+  userId: string
   eventId: number
 }
 
@@ -314,7 +310,6 @@ export type SavedEventCountOrderByAggregateInput = {
 export type SavedEventAvgOrderByAggregateInput = {
   savedEventId?: Prisma.SortOrder
   eventId?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
 }
 
 export type SavedEventMaxOrderByAggregateInput = {
@@ -332,7 +327,6 @@ export type SavedEventMinOrderByAggregateInput = {
 export type SavedEventSumOrderByAggregateInput = {
   savedEventId?: Prisma.SortOrder
   eventId?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
 }
 
 export type SavedEventCreateNestedManyWithoutEventInput = {
@@ -425,7 +419,7 @@ export type SavedEventCreateWithoutEventInput = {
 
 export type SavedEventUncheckedCreateWithoutEventInput = {
   savedEventId?: number
-  userId: number
+  userId: string
 }
 
 export type SavedEventCreateOrConnectWithoutEventInput = {
@@ -460,7 +454,7 @@ export type SavedEventScalarWhereInput = {
   NOT?: Prisma.SavedEventScalarWhereInput | Prisma.SavedEventScalarWhereInput[]
   savedEventId?: Prisma.IntFilter<"SavedEvent"> | number
   eventId?: Prisma.IntFilter<"SavedEvent"> | number
-  userId?: Prisma.IntFilter<"SavedEvent"> | number
+  userId?: Prisma.StringFilter<"SavedEvent"> | string
 }
 
 export type SavedEventCreateWithoutUserInput = {
@@ -500,7 +494,7 @@ export type SavedEventUpdateManyWithWhereWithoutUserInput = {
 
 export type SavedEventCreateManyEventInput = {
   savedEventId?: number
-  userId: number
+  userId: string
 }
 
 export type SavedEventUpdateWithoutEventInput = {
@@ -509,12 +503,12 @@ export type SavedEventUpdateWithoutEventInput = {
 
 export type SavedEventUncheckedUpdateWithoutEventInput = {
   savedEventId?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type SavedEventUncheckedUpdateManyWithoutEventInput = {
   savedEventId?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type SavedEventCreateManyUserInput = {
@@ -591,7 +585,7 @@ export type $SavedEventPayload<ExtArgs extends runtime.Types.Extensions.Internal
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     savedEventId: number
     eventId: number
-    userId: number
+    userId: string
   }, ExtArgs["result"]["savedEvent"]>
   composites: {}
 }
@@ -1019,7 +1013,7 @@ export interface Prisma__SavedEventClient<T, Null = never, ExtArgs extends runti
 export interface SavedEventFieldRefs {
   readonly savedEventId: Prisma.FieldRef<"SavedEvent", 'Int'>
   readonly eventId: Prisma.FieldRef<"SavedEvent", 'Int'>
-  readonly userId: Prisma.FieldRef<"SavedEvent", 'Int'>
+  readonly userId: Prisma.FieldRef<"SavedEvent", 'String'>
 }
     
 

@@ -62,7 +62,7 @@ model Event {
 }
 
 model User {
-  id           Int     @id
+  id           String  @id
   userName     String
   firstName    String
   lastName     String?
@@ -79,8 +79,8 @@ model SavedEvent {
   event   Event @relation(fields: [eventId], references: [id])
   eventId Int
 
-  user   User @relation(fields: [userId], references: [id])
-  userId Int
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
 
   @@unique([userId, eventId])
 }
