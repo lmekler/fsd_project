@@ -31,7 +31,7 @@ export const eventService = {
     return eventRepository.getById(id);
   },
 
-  async addEvent(input: NewEventInput): Promise<Event> {
+  async addEvent(input: NewEventInput, token: string): Promise<Event> {
     const event: NewEventInput = {
       ...input,
       title: toTitle(input.title),
@@ -39,13 +39,16 @@ export const eventService = {
 
     validateEvent(event);
 
-    return eventRepository.add({
-      ...input,
-      title: toTitle(input.title),
-    });
+    return eventRepository.add(
+      {
+        ...input,
+        title: toTitle(input.title),
+      },
+      token,
+    );
   },
 
-  async removeEvent(id: number): Promise<boolean> {
-    return eventRepository.remove(id);
+  async removeEvent(id: number, token: string): Promise<boolean> {
+    return eventRepository.remove(id, token);
   },
 };
