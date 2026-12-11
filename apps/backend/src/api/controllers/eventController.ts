@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from "express";
+import { getAuth } from "@clerk/express";
 import type { Event, NewEventInput } from "@shared/types/event";
 import { eventService } from "../services/eventService";
 import { successResponse } from "../models/responseModel";
@@ -33,7 +34,19 @@ export const eventController = {
 
   async add(req: Request, res: Response, next: NextFunction) {
     try {
-      const event = await eventService.addEvent(req.body as NewEventInput);
+      const userId = getAuth(req);
+      if (!userId) {
+        res.status(401).json({
+          error: "You must be logged in.",
+        });
+        return;
+      }
+
+      const event = await eventService.addEvent(
+        req.body as NewEventInput,
+        userId,
+      );
+
       res
         .status(HTTP_STATUS.OK)
         .json(successResponse(event, "Event created successfully"));
@@ -44,7 +57,19 @@ export const eventController = {
 
   async remove(req: Request, res: Response, next: NextFunction) {
     try {
-      const removed = await eventService.removeEvent(Number(req.params.id));
+      const userId = getAuth(req);
+      if (!userId) {
+        res.status(401).json({
+          error: "You must be logged in.",
+        });
+        return;
+      }
+
+      const removed = await eventService.removeEvent(
+        Number(req.params.id),
+        userId,
+      );
+
       if (!removed) {
         res.status(404).json({ error: "Event not found" });
         throw Error(`Event with ID ${req.params.id} not found`);
