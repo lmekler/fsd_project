@@ -20,88 +20,34 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
-  _avg: UserAvgAggregateOutputType | null
-  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
 
-export type UserAvgAggregateOutputType = {
-  id: number | null
-}
-
-export type UserSumAggregateOutputType = {
-  id: number | null
-}
-
 export type UserMinAggregateOutputType = {
-  id: number | null
-  userName: string | null
-  firstName: string | null
-  lastName: string | null
-  email: string | null
-  passwordHash: string | null
-  image: string | null
+  id: string | null
 }
 
 export type UserMaxAggregateOutputType = {
-  id: number | null
-  userName: string | null
-  firstName: string | null
-  lastName: string | null
-  email: string | null
-  passwordHash: string | null
-  image: string | null
+  id: string | null
 }
 
 export type UserCountAggregateOutputType = {
   id: number
-  userName: number
-  firstName: number
-  lastName: number
-  email: number
-  passwordHash: number
-  image: number
   _all: number
 }
 
 
-export type UserAvgAggregateInputType = {
-  id?: true
-}
-
-export type UserSumAggregateInputType = {
-  id?: true
-}
-
 export type UserMinAggregateInputType = {
   id?: true
-  userName?: true
-  firstName?: true
-  lastName?: true
-  email?: true
-  passwordHash?: true
-  image?: true
 }
 
 export type UserMaxAggregateInputType = {
   id?: true
-  userName?: true
-  firstName?: true
-  lastName?: true
-  email?: true
-  passwordHash?: true
-  image?: true
 }
 
 export type UserCountAggregateInputType = {
   id?: true
-  userName?: true
-  firstName?: true
-  lastName?: true
-  email?: true
-  passwordHash?: true
-  image?: true
   _all?: true
 }
 
@@ -143,18 +89,6 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: UserAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: UserSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -185,23 +119,13 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
-  _avg?: UserAvgAggregateInputType
-  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
 
 export type UserGroupByOutputType = {
-  id: number
-  userName: string
-  firstName: string
-  lastName: string | null
-  email: string
-  passwordHash: string
-  image: string
+  id: string
   _count: UserCountAggregateOutputType | null
-  _avg: UserAvgAggregateOutputType | null
-  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -225,184 +149,112 @@ export type UserWhereInput = {
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
-  id?: Prisma.IntFilter<"User"> | number
-  userName?: Prisma.StringFilter<"User"> | string
-  firstName?: Prisma.StringFilter<"User"> | string
-  lastName?: Prisma.StringNullableFilter<"User"> | string | null
-  email?: Prisma.StringFilter<"User"> | string
-  passwordHash?: Prisma.StringFilter<"User"> | string
-  image?: Prisma.StringFilter<"User"> | string
+  id?: Prisma.StringFilter<"User"> | string
   events?: Prisma.SavedEventListRelationFilter
+  organizers?: Prisma.XOR<Prisma.OrganizerNullableScalarRelationFilter, Prisma.OrganizerWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  userName?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrderInput | Prisma.SortOrder
-  email?: Prisma.SortOrder
-  passwordHash?: Prisma.SortOrder
-  image?: Prisma.SortOrder
   events?: Prisma.SavedEventOrderByRelationAggregateInput
+  organizers?: Prisma.OrganizerOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
-  email?: string
+  id?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
-  userName?: Prisma.StringFilter<"User"> | string
-  firstName?: Prisma.StringFilter<"User"> | string
-  lastName?: Prisma.StringNullableFilter<"User"> | string | null
-  passwordHash?: Prisma.StringFilter<"User"> | string
-  image?: Prisma.StringFilter<"User"> | string
   events?: Prisma.SavedEventListRelationFilter
-}, "id" | "email">
+  organizers?: Prisma.XOR<Prisma.OrganizerNullableScalarRelationFilter, Prisma.OrganizerWhereInput> | null
+}, "id">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  userName?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrderInput | Prisma.SortOrder
-  email?: Prisma.SortOrder
-  passwordHash?: Prisma.SortOrder
-  image?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
-  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
-  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
   AND?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   OR?: Prisma.UserScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"User"> | number
-  userName?: Prisma.StringWithAggregatesFilter<"User"> | string
-  firstName?: Prisma.StringWithAggregatesFilter<"User"> | string
-  lastName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  email?: Prisma.StringWithAggregatesFilter<"User"> | string
-  passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
-  image?: Prisma.StringWithAggregatesFilter<"User"> | string
+  id?: Prisma.StringWithAggregatesFilter<"User"> | string
 }
 
 export type UserCreateInput = {
-  id: number
-  userName: string
-  firstName: string
-  lastName?: string | null
-  email: string
-  passwordHash: string
-  image: string
+  id: string
   events?: Prisma.SavedEventCreateNestedManyWithoutUserInput
+  organizers?: Prisma.OrganizerCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
-  id: number
-  userName: string
-  firstName: string
-  lastName?: string | null
-  email: string
-  passwordHash: string
-  image: string
+  id: string
   events?: Prisma.SavedEventUncheckedCreateNestedManyWithoutUserInput
+  organizers?: Prisma.OrganizerUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userName?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  image?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   events?: Prisma.SavedEventUpdateManyWithoutUserNestedInput
+  organizers?: Prisma.OrganizerUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userName?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  image?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   events?: Prisma.SavedEventUncheckedUpdateManyWithoutUserNestedInput
+  organizers?: Prisma.OrganizerUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
-  id: number
-  userName: string
-  firstName: string
-  lastName?: string | null
-  email: string
-  passwordHash: string
-  image: string
+  id: string
 }
 
 export type UserUpdateManyMutationInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userName?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  image?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type UserUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userName?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  image?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type UserCountOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userName?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  email?: Prisma.SortOrder
-  passwordHash?: Prisma.SortOrder
-  image?: Prisma.SortOrder
-}
-
-export type UserAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  userName?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  email?: Prisma.SortOrder
-  passwordHash?: Prisma.SortOrder
-  image?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userName?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  email?: Prisma.SortOrder
-  passwordHash?: Prisma.SortOrder
-  image?: Prisma.SortOrder
-}
-
-export type UserSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
+}
+
+export type UserCreateNestedOneWithoutOrganizersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOrganizersInput, Prisma.UserUncheckedCreateWithoutOrganizersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOrganizersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutOrganizersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOrganizersInput, Prisma.UserUncheckedCreateWithoutOrganizersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOrganizersInput
+  upsert?: Prisma.UserUpsertWithoutOrganizersInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOrganizersInput, Prisma.UserUpdateWithoutOrganizersInput>, Prisma.UserUncheckedUpdateWithoutOrganizersInput>
 }
 
 export type UserCreateNestedOneWithoutEventsInput = {
@@ -419,24 +271,50 @@ export type UserUpdateOneRequiredWithoutEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEventsInput, Prisma.UserUpdateWithoutEventsInput>, Prisma.UserUncheckedUpdateWithoutEventsInput>
 }
 
+export type UserCreateWithoutOrganizersInput = {
+  id: string
+  events?: Prisma.SavedEventCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutOrganizersInput = {
+  id: string
+  events?: Prisma.SavedEventUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutOrganizersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOrganizersInput, Prisma.UserUncheckedCreateWithoutOrganizersInput>
+}
+
+export type UserUpsertWithoutOrganizersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOrganizersInput, Prisma.UserUncheckedUpdateWithoutOrganizersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOrganizersInput, Prisma.UserUncheckedCreateWithoutOrganizersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOrganizersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOrganizersInput, Prisma.UserUncheckedUpdateWithoutOrganizersInput>
+}
+
+export type UserUpdateWithoutOrganizersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  events?: Prisma.SavedEventUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOrganizersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  events?: Prisma.SavedEventUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutEventsInput = {
-  id: number
-  userName: string
-  firstName: string
-  lastName?: string | null
-  email: string
-  passwordHash: string
-  image: string
+  id: string
+  organizers?: Prisma.OrganizerCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEventsInput = {
-  id: number
-  userName: string
-  firstName: string
-  lastName?: string | null
-  email: string
-  passwordHash: string
-  image: string
+  id: string
+  organizers?: Prisma.OrganizerUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEventsInput = {
@@ -456,23 +334,13 @@ export type UserUpdateToOneWithWhereWithoutEventsInput = {
 }
 
 export type UserUpdateWithoutEventsInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userName?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  image?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizers?: Prisma.OrganizerUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEventsInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userName?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  image?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizers?: Prisma.OrganizerUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -508,49 +376,27 @@ export type UserCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Ext
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  userName?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  email?: boolean
-  passwordHash?: boolean
-  image?: boolean
   events?: boolean | Prisma.User$eventsArgs<ExtArgs>
+  organizers?: boolean | Prisma.User$organizersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  userName?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  email?: boolean
-  passwordHash?: boolean
-  image?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  userName?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  email?: boolean
-  passwordHash?: boolean
-  image?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
   id?: boolean
-  userName?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  email?: boolean
-  passwordHash?: boolean
-  image?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userName" | "firstName" | "lastName" | "email" | "passwordHash" | "image", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   events?: boolean | Prisma.User$eventsArgs<ExtArgs>
+  organizers?: boolean | Prisma.User$organizersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -560,15 +406,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     events: Prisma.$SavedEventPayload<ExtArgs>[]
+    organizers: Prisma.$OrganizerPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
-    userName: string
-    firstName: string
-    lastName: string | null
-    email: string
-    passwordHash: string
-    image: string
+    id: string
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -964,6 +805,7 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   events<T extends Prisma.User$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SavedEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  organizers<T extends Prisma.User$organizersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$organizersArgs<ExtArgs>>): Prisma.Prisma__OrganizerClient<runtime.Types.Result.GetResult<Prisma.$OrganizerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -993,13 +835,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
  * Fields of the User model
  */
 export interface UserFieldRefs {
-  readonly id: Prisma.FieldRef<"User", 'Int'>
-  readonly userName: Prisma.FieldRef<"User", 'String'>
-  readonly firstName: Prisma.FieldRef<"User", 'String'>
-  readonly lastName: Prisma.FieldRef<"User", 'String'>
-  readonly email: Prisma.FieldRef<"User", 'String'>
-  readonly passwordHash: Prisma.FieldRef<"User", 'String'>
-  readonly image: Prisma.FieldRef<"User", 'String'>
+  readonly id: Prisma.FieldRef<"User", 'String'>
 }
     
 
@@ -1414,6 +1250,25 @@ export type User$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.SavedEventScalarFieldEnum | Prisma.SavedEventScalarFieldEnum[]
+}
+
+/**
+ * User.organizers
+ */
+export type User$organizersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Organizer
+   */
+  select?: Prisma.OrganizerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Organizer
+   */
+  omit?: Prisma.OrganizerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizerInclude<ExtArgs> | null
+  where?: Prisma.OrganizerWhereInput
 }
 
 /**

@@ -37,7 +37,7 @@ model Organizer {
 
   events Event[]
 
-  userId String?
+  userId String? @unique
   user   User?   @relation(fields: [userId], references: [id])
 }
 
@@ -67,15 +67,9 @@ model Event {
 
 model User {
   id           String  @id
-  userName     String
-  firstName    String
-  lastName     String?
-  email        String  @unique
-  passwordHash String
-  image        String
 
   events     SavedEvent[]
-  organizers Organizer[]
+  organizers Organizer?
 }
 
 model SavedEvent {
