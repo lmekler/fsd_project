@@ -1,5 +1,6 @@
 import type { RequestHandler } from "express"; 
-import { getAuth } from "@clerk/express"; 
+import { getAuth } from "@clerk/express";
+import { errorResponse } from "../models/responseModel";
 
 export const requireUser: RequestHandler = ( 
   req, 
@@ -9,10 +10,10 @@ export const requireUser: RequestHandler = (
   const auth = getAuth(req); 
 
   if (!auth.isAuthenticated) { 
-    res.status(401).json({ 
-      error: "You must be logged in." 
-    }); 
-
+    res.status(401).json(
+      errorResponse("You must be logged in.", "UNAUTHORIZED")
+    ); 
+    
     return; 
   } 
 
