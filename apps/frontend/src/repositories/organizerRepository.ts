@@ -30,9 +30,12 @@ export const organizerRepository = {
     return readJson<Organizer>(response);
   },
 
-  async remove(id: number): Promise<void> {
+  async remove(id: number, token: string): Promise<void> {
     const response = await fetch(`${endpoint}/${id}`, {
       method: "DELETE",
+      headers: {
+        "Authorization": `Bearer ${token}`
+      }
     });
 
     if (!response.ok) {
