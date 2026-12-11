@@ -38,12 +38,13 @@ export function useOrganizer() {
 
     async function addOrganizer(
         input: CreateOrganizer,
+        token: string
     ): Promise<boolean> {
         setErrors(null);
 
         try {
             const organizer =
-                await organizerService.addOrganizer(input);
+                await organizerService.addOrganizer(input, token);
 
             setOrganizers((current) => [
                 ...current,
@@ -64,11 +65,12 @@ export function useOrganizer() {
 
     async function removeOrganizer(
         id: number,
+        token: string
     ): Promise<boolean> {
         setErrors(null);
 
         try {
-            await organizerService.removeOrganizer(id);
+            await organizerService.removeOrganizer(id, token);
 
             setOrganizers((current) =>
                 current.filter(
