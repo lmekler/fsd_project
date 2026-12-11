@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import type { CreateOrganizer, Organizer } from "@shared/types/organizer";
 import { organizerService } from "../services/organizerService";
+import { useAuth } from "@clerk/react"; 
 
 export function useOrganizer() {
     const [organizers, setOrganizers] = useState<Organizer[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [errors, setErrors] = useState<string | null>(null);
+
+    const { getToken } = useAuth();
 
     useEffect(() => {
         let ignore = false;
@@ -37,12 +40,17 @@ export function useOrganizer() {
     }, []);
 
     async function addOrganizer(
-        input: CreateOrganizer,
-        token: string
+        input: CreateOrganizer
     ): Promise<boolean> {
         setErrors(null);
 
         try {
+            const token = await getToken(); 
+            
+            if (!token) { 
+                throw new Error("You must be logged in."); 
+            }
+
             const organizer =
                 await organizerService.addOrganizer(input, token);
 
@@ -64,12 +72,17 @@ export function useOrganizer() {
     }
 
     async function removeOrganizer(
-        id: number,
-        token: string
+        id: number
     ): Promise<boolean> {
         setErrors(null);
 
         try {
+            const token = await getToken(); 
+            
+            if (!token) { 
+                throw new Error("You must be logged in."); 
+            }
+            
             await organizerService.removeOrganizer(id, token);
 
             setOrganizers((current) =>
