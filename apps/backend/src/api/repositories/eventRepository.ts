@@ -63,7 +63,7 @@ export const eventRepository = {
   },
 
   async add(input: NewEventInput, userId: string): Promise<Event> {
-    const organizer = await organizerRepository.getById(userId);
+    const organizer = await organizerRepository.getByUserId(userId);
 
     if (!organizer) {
       throw new Error("Organizer not found");
@@ -91,7 +91,7 @@ export const eventRepository = {
   },
 
   async remove(id: number, userId: string): Promise<boolean> {
-    const organizer = await organizerRepository.getById(userId);
+    const organizer = await organizerRepository.getByUserId(userId);
 
     if (!organizer) {
       throw new Error("Organizer not found");

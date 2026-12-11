@@ -34,7 +34,7 @@ export const eventController = {
 
   async add(req: Request, res: Response, next: NextFunction) {
     try {
-      const userId = getAuth(req);
+      const { userId } = getAuth(req);
       if (!userId) {
         res.status(401).json({
           error: "You must be logged in.",
@@ -57,7 +57,7 @@ export const eventController = {
 
   async remove(req: Request, res: Response, next: NextFunction) {
     try {
-      const userId = getAuth(req);
+      const { userId } = getAuth(req);
       if (!userId) {
         res.status(401).json({
           error: "You must be logged in.",
