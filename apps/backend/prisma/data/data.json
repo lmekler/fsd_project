@@ -289,7 +289,7 @@
         {
           "savedEventId": 6,
           "eventId": 1,
-          "userId": 2
+          "userId": "2"
         }
       ]
     },
@@ -313,12 +313,12 @@
         {
           "savedEventId": 2,
           "eventId": 2,
-          "userId": 1
+          "userId": "1"
         },
         {
           "savedEventId": 10,
           "eventId": 2,
-          "userId": 2
+          "userId": "2"
         }
       ]
     },
@@ -342,7 +342,7 @@
         {
           "savedEventId": 3,
           "eventId": 3,
-          "userId": 1
+          "userId": "1"
         }
       ]
     },
@@ -366,7 +366,7 @@
         {
           "savedEventId": 4,
           "eventId": 4,
-          "userId": 1
+          "userId": "1"
         }
       ]
     },
@@ -390,7 +390,7 @@
         {
           "savedEventId": 5,
           "eventId": 5,
-          "userId": 1
+          "userId": "1"
         }
       ]
     },
@@ -414,7 +414,7 @@
         {
           "savedEventId": 7,
           "eventId": 6,
-          "userId": 2
+          "userId": "2"
         }
       ]
     },
@@ -438,7 +438,7 @@
         {
           "savedEventId": 8,
           "eventId": 7,
-          "userId": 2
+          "userId": "2"
         }
       ]
     },
@@ -462,7 +462,7 @@
         {
           "savedEventId": 9,
           "eventId": 8,
-          "userId": 2
+          "userId": "2"
         }
       ]
     },
@@ -505,7 +505,7 @@
   ],
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "userName": "user_001",
       "firstName": "Test",
       "lastName": null,
@@ -514,7 +514,7 @@
       "image": ""
     },
     {
-      "id": 2,
+      "id": "2",
       "userName": "user_002",
       "firstName": "Test",
       "lastName": null,
@@ -527,52 +527,52 @@
     {
       "savedEventId": 1,
       "eventId": 1,
-      "userId": 1
+      "userId": "1"
     },
     {
       "savedEventId": 2,
       "eventId": 2,
-      "userId": 1
+      "userId": "1"
     },
     {
       "savedEventId": 3,
       "eventId": 3,
-      "userId": 1
+      "userId": "1"
     },
     {
       "savedEventId": 4,
       "eventId": 4,
-      "userId": 1
+      "userId": "1"
     },
     {
       "savedEventId": 5,
       "eventId": 5,
-      "userId": 1
+      "userId": "1"
     },
     {
       "savedEventId": 6,
       "eventId": 1,
-      "userId": 2
+      "userId": "2"
     },
     {
       "savedEventId": 7,
       "eventId": 6,
-      "userId": 2
+      "userId": "2"
     },
     {
       "savedEventId": 8,
       "eventId": 7,
-      "userId": 2
+      "userId": "2"
     },
     {
       "savedEventId": 9,
       "eventId": 8,
-      "userId": 2
+      "userId": "2"
     },
     {
       "savedEventId": 10,
       "eventId": 2,
-      "userId": 2
+      "userId": "2"
     }
   ]
 }
