@@ -4,6 +4,7 @@ import { useEvents } from "../../../hooks/useEvents";
 import { NewEventForm } from "./new-event-form/NewEventForm";
 import Button from "../../common/button/Button";
 import { useSavedEvents } from "../../../hooks/useSavedEvents";
+import { Show, SignInButton } from "@clerk/react";
 
 export function BrowseEvents() {
   // Mocking user log in
@@ -25,18 +26,31 @@ export function BrowseEvents() {
   return (
     <main className="page-container py-8">
       <section>
-        <header className="mb-8">
-          <h2 className="page-title mb-2">Browsing Events in Winnipeg</h2>
-          <p className="muted-text">
-            Discover and explore events happening in your city.
-          </p>
+        <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="page-title mb-2">Browsing Events in Winnipeg</h2>
+            <p className="muted-text">
+              Discover and explore events happening in your city.
+            </p>
+          </div>
+
+
+          <Show when="signed-out">
+            <SignInButton mode="modal">
+              <button className="rounded-lg bg-primary px-5 py-3 font-semibold text-white shadow-sm transition hover:opacity-90 active:scale-95">
+                Create Event
+              </button>
+            </SignInButton>
+          </Show>
         </header>
 
-        <section className="surface-card mb-8 p-6">
-          <h3 className="subsection-title mb-4">Create a New Event</h3>
+        <Show when="signed-in">
+          <section className="surface-card mb-8 p-6">
+            <h3 className="subsection-title mb-4">Create a New Event</h3>
 
-          <NewEventForm handleSubmit={handleSubmit} />
-        </section>
+            <NewEventForm handleSubmit={handleSubmit} />
+          </section>
+        </Show>
 
         <section>
           <h2 className="page-title mb-6">Upcoming Events</h2>
@@ -82,6 +96,6 @@ export function BrowseEvents() {
           )}
         </section>
       </section>
-    </main>
+    </main >
   );
 }
