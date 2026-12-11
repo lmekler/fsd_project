@@ -10,7 +10,7 @@ export interface Organizer {
   image: string;
   locationId: number;
   location: Location;
-  userId: String | null;
+  userId?: string | null;
 }
 
 export type CreateOrganizer = Omit<
