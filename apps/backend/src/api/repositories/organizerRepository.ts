@@ -14,6 +14,7 @@ async function toOrganizer(organizer: DbOrganizer): Promise<Organizer> {
     ...organizer,
     id: organizer.id,
     email: organizer.email ?? undefined,
+    userId: organizer.userId ?? undefined,
     location: location,
   };
 }
@@ -37,9 +38,9 @@ export const organizerRepository = {
     return organizers;
   },
 
-  async getById(id: number): Promise<Organizer | null> {
+  async getById(userId: string): Promise<Organizer | null> {
     const organizer = await prisma.organizer.findUnique({
-      where: { id },
+      where: { userId },
       include: {
         location: true,
       },
