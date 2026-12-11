@@ -13,6 +13,12 @@ import { clerkMiddleware } from "@clerk/express";
 
 const app = express();
 
+const frontendUrl = process.env.FRONTEND_URL;
+
+if (!frontendUrl) {
+  throw new Error("FRONTEND_URL is required");
+}
+
 // Logging
 app.use(morgan("combined"));
 
@@ -30,6 +36,13 @@ app.use(
 
 // JSON parser
 app.use(express.json());
+
+// Clerk Middleware
+app.use(
+    clerkMiddleware({
+        authorizedParties: [frontendUrl]
+    })
+);
 
 // Routes
 app.use("/api/saved-events", savedEventRoutes);

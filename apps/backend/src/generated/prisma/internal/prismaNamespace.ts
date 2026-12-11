@@ -850,7 +850,8 @@ export const OrganizerScalarFieldEnum = {
   phone: 'phone',
   website: 'website',
   image: 'image',
-  locationId: 'locationId'
+  locationId: 'locationId',
+  userId: 'userId'
 } as const
 
 export type OrganizerScalarFieldEnum = (typeof OrganizerScalarFieldEnum)[keyof typeof OrganizerScalarFieldEnum]
@@ -878,13 +879,7 @@ export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof Ev
 
 
 export const UserScalarFieldEnum = {
-  id: 'id',
-  userName: 'userName',
-  firstName: 'firstName',
-  lastName: 'lastName',
-  email: 'email',
-  passwordHash: 'passwordHash',
-  image: 'image'
+  id: 'id'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
