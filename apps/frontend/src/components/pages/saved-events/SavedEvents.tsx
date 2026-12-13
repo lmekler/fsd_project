@@ -1,4 +1,3 @@
-import { useParams } from "react-router-dom";
 import Button from "../../common/button/Button";
 import EventArticle from "../../common/event-article/EventArticle";
 import SearchForm from "./saved-events-forms/SearchForm";
