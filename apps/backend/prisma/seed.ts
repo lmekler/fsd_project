@@ -74,6 +74,7 @@ async function main() {
                         (SELECT MAX("savedEventId") FROM "SavedEvent"));
         `);
     }, {
+      maxWait: 15000,
       timeout: 30000,
     });
 }
