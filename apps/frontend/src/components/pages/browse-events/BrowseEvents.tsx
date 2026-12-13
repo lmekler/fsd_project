@@ -6,11 +6,8 @@ import Button from "../../common/button/Button";
 import { useSavedEvents } from "../../../hooks/useSavedEvents";
 
 export function BrowseEvents() {
-  // Mocking user log in
-  const mockedUserId: number = 1;
-
   // SavedEvent Hook
-  const { addSavedEvent, isSaved } = useSavedEvents(mockedUserId);
+  const { addSavedEvent, isSaved, isSignedIn } = useSavedEvents();
 
   const { events, loading, addEvent, removeEvent } = useEvents();
 
@@ -57,7 +54,7 @@ export function BrowseEvents() {
                   <Button
                     variant="secondary"
                     size="sm"
-                    disabled={isSaved(event.id)}
+                    disabled={!isSignedIn || isSaved(event.id)}
                     onClick={() => addSavedEvent(event.id)}
                   >
                     {isSaved(event.id) ? "Saved" : "Save Event"}

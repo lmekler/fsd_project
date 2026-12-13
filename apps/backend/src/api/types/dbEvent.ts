@@ -30,7 +30,7 @@ export type DbLocation = {
 export type DbSavedEvent = {
   savedEventId: number;
   eventId: number;
-  userId: number;
+  userId: string;
 };
 
 // Includes the database relations for organizer and location

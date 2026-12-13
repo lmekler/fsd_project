@@ -3,20 +3,20 @@ import { savedEventsRepo } from "../repositories/savedEventsRepo";
 import { ApiError } from "../repositories/apiHandler";
 
 export const savedEventsService = {
-    async getByUser(userId: number): Promise<SavedEventWithDetails[]> {
-        return savedEventsRepo.getByUser(userId);
+    async getByUser(token: string): Promise<SavedEventWithDetails[]> {
+        return savedEventsRepo.getByUser(token);
     },
 
     async add(
-        userId: number,
+        token: string,
         eventId: number
     ): Promise<SavedEventWithDetails> {
         try {
-            return await savedEventsRepo.add(userId, eventId);
+            return await savedEventsRepo.add(token, eventId);
         } catch (err) {
             // For duplicate requests
             if (err instanceof ApiError && err.status === 409) {
-                const saved = await savedEventsRepo.getByUser(userId);
+                const saved = await savedEventsRepo.getByUser(token);
                 const existing = saved.find(
                     (savedEvent) => savedEvent.eventId === eventId
                 )
@@ -29,11 +29,11 @@ export const savedEventsService = {
     },
 
     async remove(
-        userId: number,
+        token: string,
         savedEventId: number
     ): Promise<void> {
         try {
-            await savedEventsRepo.remove(userId, savedEventId);
+            await savedEventsRepo.remove(token, savedEventId);
         } catch (err) {
             // For missing or unowned events
             if (err instanceof ApiError && err.status === 404) return;
