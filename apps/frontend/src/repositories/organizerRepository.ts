@@ -17,11 +17,12 @@ export const organizerRepository = {
     return readJson<Organizer[]>(response);
   },
 
-  async add(input: CreateOrganizer): Promise<Organizer> {
+  async add(input: CreateOrganizer, token: string): Promise<Organizer> {
     const response = await fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
       },
       body: JSON.stringify(input),
     });
@@ -29,9 +30,12 @@ export const organizerRepository = {
     return readJson<Organizer>(response);
   },
 
-  async remove(id: number): Promise<void> {
+  async remove(id: number, token: string): Promise<void> {
     const response = await fetch(`${endpoint}/${id}`, {
       method: "DELETE",
+      headers: {
+        "Authorization": `Bearer ${token}`
+      }
     });
 
     if (!response.ok) {

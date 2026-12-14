@@ -45,6 +45,7 @@ export type OrganizerMinAggregateOutputType = {
   website: string | null
   image: string | null
   locationId: number | null
+  userId: string | null
 }
 
 export type OrganizerMaxAggregateOutputType = {
@@ -56,6 +57,7 @@ export type OrganizerMaxAggregateOutputType = {
   website: string | null
   image: string | null
   locationId: number | null
+  userId: string | null
 }
 
 export type OrganizerCountAggregateOutputType = {
@@ -67,6 +69,7 @@ export type OrganizerCountAggregateOutputType = {
   website: number
   image: number
   locationId: number
+  userId: number
   _all: number
 }
 
@@ -90,6 +93,7 @@ export type OrganizerMinAggregateInputType = {
   website?: true
   image?: true
   locationId?: true
+  userId?: true
 }
 
 export type OrganizerMaxAggregateInputType = {
@@ -101,6 +105,7 @@ export type OrganizerMaxAggregateInputType = {
   website?: true
   image?: true
   locationId?: true
+  userId?: true
 }
 
 export type OrganizerCountAggregateInputType = {
@@ -112,6 +117,7 @@ export type OrganizerCountAggregateInputType = {
   website?: true
   image?: true
   locationId?: true
+  userId?: true
   _all?: true
 }
 
@@ -210,6 +216,7 @@ export type OrganizerGroupByOutputType = {
   website: string
   image: string
   locationId: number
+  userId: string | null
   _count: OrganizerCountAggregateOutputType | null
   _avg: OrganizerAvgAggregateOutputType | null
   _sum: OrganizerSumAggregateOutputType | null
@@ -244,8 +251,10 @@ export type OrganizerWhereInput = {
   website?: Prisma.StringFilter<"Organizer"> | string
   image?: Prisma.StringFilter<"Organizer"> | string
   locationId?: Prisma.IntFilter<"Organizer"> | number
+  userId?: Prisma.StringNullableFilter<"Organizer"> | string | null
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
   events?: Prisma.EventListRelationFilter
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type OrganizerOrderByWithRelationInput = {
@@ -257,14 +266,17 @@ export type OrganizerOrderByWithRelationInput = {
   website?: Prisma.SortOrder
   image?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.LocationOrderByWithRelationInput
   events?: Prisma.EventOrderByRelationAggregateInput
+  user?: Prisma.UserOrderByWithRelationInput
 }
 
 export type OrganizerWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   email?: string
   phone?: string
+  userId?: string
   AND?: Prisma.OrganizerWhereInput | Prisma.OrganizerWhereInput[]
   OR?: Prisma.OrganizerWhereInput[]
   NOT?: Prisma.OrganizerWhereInput | Prisma.OrganizerWhereInput[]
@@ -275,7 +287,8 @@ export type OrganizerWhereUniqueInput = Prisma.AtLeast<{
   locationId?: Prisma.IntFilter<"Organizer"> | number
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
   events?: Prisma.EventListRelationFilter
-}, "id" | "email" | "phone">
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+}, "id" | "email" | "phone" | "userId">
 
 export type OrganizerOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -286,6 +299,7 @@ export type OrganizerOrderByWithAggregationInput = {
   website?: Prisma.SortOrder
   image?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.OrganizerCountOrderByAggregateInput
   _avg?: Prisma.OrganizerAvgOrderByAggregateInput
   _max?: Prisma.OrganizerMaxOrderByAggregateInput
@@ -305,6 +319,7 @@ export type OrganizerScalarWhereWithAggregatesInput = {
   website?: Prisma.StringWithAggregatesFilter<"Organizer"> | string
   image?: Prisma.StringWithAggregatesFilter<"Organizer"> | string
   locationId?: Prisma.IntWithAggregatesFilter<"Organizer"> | number
+  userId?: Prisma.StringNullableWithAggregatesFilter<"Organizer"> | string | null
 }
 
 export type OrganizerCreateInput = {
@@ -316,6 +331,7 @@ export type OrganizerCreateInput = {
   image: string
   location: Prisma.LocationCreateNestedOneWithoutOrganizersInput
   events?: Prisma.EventCreateNestedManyWithoutOrganizerInput
+  user?: Prisma.UserCreateNestedOneWithoutOrganizersInput
 }
 
 export type OrganizerUncheckedCreateInput = {
@@ -327,6 +343,7 @@ export type OrganizerUncheckedCreateInput = {
   website: string
   image: string
   locationId: number
+  userId?: string | null
   events?: Prisma.EventUncheckedCreateNestedManyWithoutOrganizerInput
 }
 
@@ -339,6 +356,7 @@ export type OrganizerUpdateInput = {
   image?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.LocationUpdateOneRequiredWithoutOrganizersNestedInput
   events?: Prisma.EventUpdateManyWithoutOrganizerNestedInput
+  user?: Prisma.UserUpdateOneWithoutOrganizersNestedInput
 }
 
 export type OrganizerUncheckedUpdateInput = {
@@ -350,6 +368,7 @@ export type OrganizerUncheckedUpdateInput = {
   website?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   events?: Prisma.EventUncheckedUpdateManyWithoutOrganizerNestedInput
 }
 
@@ -362,6 +381,7 @@ export type OrganizerCreateManyInput = {
   website: string
   image: string
   locationId: number
+  userId?: string | null
 }
 
 export type OrganizerUpdateManyMutationInput = {
@@ -382,6 +402,7 @@ export type OrganizerUncheckedUpdateManyInput = {
   website?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type OrganizerListRelationFilter = {
@@ -403,6 +424,7 @@ export type OrganizerCountOrderByAggregateInput = {
   website?: Prisma.SortOrder
   image?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type OrganizerAvgOrderByAggregateInput = {
@@ -419,6 +441,7 @@ export type OrganizerMaxOrderByAggregateInput = {
   website?: Prisma.SortOrder
   image?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type OrganizerMinOrderByAggregateInput = {
@@ -430,6 +453,7 @@ export type OrganizerMinOrderByAggregateInput = {
   website?: Prisma.SortOrder
   image?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type OrganizerSumOrderByAggregateInput = {
@@ -440,6 +464,11 @@ export type OrganizerSumOrderByAggregateInput = {
 export type OrganizerScalarRelationFilter = {
   is?: Prisma.OrganizerWhereInput
   isNot?: Prisma.OrganizerWhereInput
+}
+
+export type OrganizerNullableScalarRelationFilter = {
+  is?: Prisma.OrganizerWhereInput | null
+  isNot?: Prisma.OrganizerWhereInput | null
 }
 
 export type OrganizerCreateNestedManyWithoutLocationInput = {
@@ -498,6 +527,38 @@ export type OrganizerUpdateOneRequiredWithoutEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizerUpdateToOneWithWhereWithoutEventsInput, Prisma.OrganizerUpdateWithoutEventsInput>, Prisma.OrganizerUncheckedUpdateWithoutEventsInput>
 }
 
+export type OrganizerCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.OrganizerCreateWithoutUserInput, Prisma.OrganizerUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.OrganizerCreateOrConnectWithoutUserInput
+  connect?: Prisma.OrganizerWhereUniqueInput
+}
+
+export type OrganizerUncheckedCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.OrganizerCreateWithoutUserInput, Prisma.OrganizerUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.OrganizerCreateOrConnectWithoutUserInput
+  connect?: Prisma.OrganizerWhereUniqueInput
+}
+
+export type OrganizerUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizerCreateWithoutUserInput, Prisma.OrganizerUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.OrganizerCreateOrConnectWithoutUserInput
+  upsert?: Prisma.OrganizerUpsertWithoutUserInput
+  disconnect?: Prisma.OrganizerWhereInput | boolean
+  delete?: Prisma.OrganizerWhereInput | boolean
+  connect?: Prisma.OrganizerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizerUpdateToOneWithWhereWithoutUserInput, Prisma.OrganizerUpdateWithoutUserInput>, Prisma.OrganizerUncheckedUpdateWithoutUserInput>
+}
+
+export type OrganizerUncheckedUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizerCreateWithoutUserInput, Prisma.OrganizerUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.OrganizerCreateOrConnectWithoutUserInput
+  upsert?: Prisma.OrganizerUpsertWithoutUserInput
+  disconnect?: Prisma.OrganizerWhereInput | boolean
+  delete?: Prisma.OrganizerWhereInput | boolean
+  connect?: Prisma.OrganizerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizerUpdateToOneWithWhereWithoutUserInput, Prisma.OrganizerUpdateWithoutUserInput>, Prisma.OrganizerUncheckedUpdateWithoutUserInput>
+}
+
 export type OrganizerCreateWithoutLocationInput = {
   name: string
   description: string
@@ -506,6 +567,7 @@ export type OrganizerCreateWithoutLocationInput = {
   website: string
   image: string
   events?: Prisma.EventCreateNestedManyWithoutOrganizerInput
+  user?: Prisma.UserCreateNestedOneWithoutOrganizersInput
 }
 
 export type OrganizerUncheckedCreateWithoutLocationInput = {
@@ -516,6 +578,7 @@ export type OrganizerUncheckedCreateWithoutLocationInput = {
   phone: string
   website: string
   image: string
+  userId?: string | null
   events?: Prisma.EventUncheckedCreateNestedManyWithoutOrganizerInput
 }
 
@@ -557,6 +620,7 @@ export type OrganizerScalarWhereInput = {
   website?: Prisma.StringFilter<"Organizer"> | string
   image?: Prisma.StringFilter<"Organizer"> | string
   locationId?: Prisma.IntFilter<"Organizer"> | number
+  userId?: Prisma.StringNullableFilter<"Organizer"> | string | null
 }
 
 export type OrganizerCreateWithoutEventsInput = {
@@ -567,6 +631,7 @@ export type OrganizerCreateWithoutEventsInput = {
   website: string
   image: string
   location: Prisma.LocationCreateNestedOneWithoutOrganizersInput
+  user?: Prisma.UserCreateNestedOneWithoutOrganizersInput
 }
 
 export type OrganizerUncheckedCreateWithoutEventsInput = {
@@ -578,6 +643,7 @@ export type OrganizerUncheckedCreateWithoutEventsInput = {
   website: string
   image: string
   locationId: number
+  userId?: string | null
 }
 
 export type OrganizerCreateOrConnectWithoutEventsInput = {
@@ -604,6 +670,7 @@ export type OrganizerUpdateWithoutEventsInput = {
   website?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.LocationUpdateOneRequiredWithoutOrganizersNestedInput
+  user?: Prisma.UserUpdateOneWithoutOrganizersNestedInput
 }
 
 export type OrganizerUncheckedUpdateWithoutEventsInput = {
@@ -615,6 +682,69 @@ export type OrganizerUncheckedUpdateWithoutEventsInput = {
   website?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type OrganizerCreateWithoutUserInput = {
+  name: string
+  description: string
+  email?: string | null
+  phone: string
+  website: string
+  image: string
+  location: Prisma.LocationCreateNestedOneWithoutOrganizersInput
+  events?: Prisma.EventCreateNestedManyWithoutOrganizerInput
+}
+
+export type OrganizerUncheckedCreateWithoutUserInput = {
+  id?: number
+  name: string
+  description: string
+  email?: string | null
+  phone: string
+  website: string
+  image: string
+  locationId: number
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutOrganizerInput
+}
+
+export type OrganizerCreateOrConnectWithoutUserInput = {
+  where: Prisma.OrganizerWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizerCreateWithoutUserInput, Prisma.OrganizerUncheckedCreateWithoutUserInput>
+}
+
+export type OrganizerUpsertWithoutUserInput = {
+  update: Prisma.XOR<Prisma.OrganizerUpdateWithoutUserInput, Prisma.OrganizerUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.OrganizerCreateWithoutUserInput, Prisma.OrganizerUncheckedCreateWithoutUserInput>
+  where?: Prisma.OrganizerWhereInput
+}
+
+export type OrganizerUpdateToOneWithWhereWithoutUserInput = {
+  where?: Prisma.OrganizerWhereInput
+  data: Prisma.XOR<Prisma.OrganizerUpdateWithoutUserInput, Prisma.OrganizerUncheckedUpdateWithoutUserInput>
+}
+
+export type OrganizerUpdateWithoutUserInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.LocationUpdateOneRequiredWithoutOrganizersNestedInput
+  events?: Prisma.EventUpdateManyWithoutOrganizerNestedInput
+}
+
+export type OrganizerUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.IntFieldUpdateOperationsInput | number
+  events?: Prisma.EventUncheckedUpdateManyWithoutOrganizerNestedInput
 }
 
 export type OrganizerCreateManyLocationInput = {
@@ -625,6 +755,7 @@ export type OrganizerCreateManyLocationInput = {
   phone: string
   website: string
   image: string
+  userId?: string | null
 }
 
 export type OrganizerUpdateWithoutLocationInput = {
@@ -635,6 +766,7 @@ export type OrganizerUpdateWithoutLocationInput = {
   website?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
   events?: Prisma.EventUpdateManyWithoutOrganizerNestedInput
+  user?: Prisma.UserUpdateOneWithoutOrganizersNestedInput
 }
 
 export type OrganizerUncheckedUpdateWithoutLocationInput = {
@@ -645,6 +777,7 @@ export type OrganizerUncheckedUpdateWithoutLocationInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   events?: Prisma.EventUncheckedUpdateManyWithoutOrganizerNestedInput
 }
 
@@ -656,6 +789,7 @@ export type OrganizerUncheckedUpdateManyWithoutLocationInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   website?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -698,8 +832,10 @@ export type OrganizerSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   website?: boolean
   image?: boolean
   locationId?: boolean
+  userId?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   events?: boolean | Prisma.Organizer$eventsArgs<ExtArgs>
+  user?: boolean | Prisma.Organizer$userArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organizer"]>
 
@@ -712,7 +848,9 @@ export type OrganizerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   website?: boolean
   image?: boolean
   locationId?: boolean
+  userId?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.Organizer$userArgs<ExtArgs>
 }, ExtArgs["result"]["organizer"]>
 
 export type OrganizerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -724,7 +862,9 @@ export type OrganizerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   website?: boolean
   image?: boolean
   locationId?: boolean
+  userId?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.Organizer$userArgs<ExtArgs>
 }, ExtArgs["result"]["organizer"]>
 
 export type OrganizerSelectScalar = {
@@ -736,19 +876,23 @@ export type OrganizerSelectScalar = {
   website?: boolean
   image?: boolean
   locationId?: boolean
+  userId?: boolean
 }
 
-export type OrganizerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "email" | "phone" | "website" | "image" | "locationId", ExtArgs["result"]["organizer"]>
+export type OrganizerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "email" | "phone" | "website" | "image" | "locationId" | "userId", ExtArgs["result"]["organizer"]>
 export type OrganizerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   events?: boolean | Prisma.Organizer$eventsArgs<ExtArgs>
+  user?: boolean | Prisma.Organizer$userArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.Organizer$userArgs<ExtArgs>
 }
 export type OrganizerIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.Organizer$userArgs<ExtArgs>
 }
 
 export type $OrganizerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -756,6 +900,7 @@ export type $OrganizerPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   objects: {
     location: Prisma.$LocationPayload<ExtArgs>
     events: Prisma.$EventPayload<ExtArgs>[]
+    user: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -766,6 +911,7 @@ export type $OrganizerPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     website: string
     image: string
     locationId: number
+    userId: string | null
   }, ExtArgs["result"]["organizer"]>
   composites: {}
 }
@@ -1162,6 +1308,7 @@ export interface Prisma__OrganizerClient<T, Null = never, ExtArgs extends runtim
   readonly [Symbol.toStringTag]: "PrismaPromise"
   location<T extends Prisma.LocationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LocationDefaultArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   events<T extends Prisma.Organizer$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organizer$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  user<T extends Prisma.Organizer$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organizer$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1199,6 +1346,7 @@ export interface OrganizerFieldRefs {
   readonly website: Prisma.FieldRef<"Organizer", 'String'>
   readonly image: Prisma.FieldRef<"Organizer", 'String'>
   readonly locationId: Prisma.FieldRef<"Organizer", 'Int'>
+  readonly userId: Prisma.FieldRef<"Organizer", 'String'>
 }
     
 
@@ -1621,6 +1769,25 @@ export type Organizer$eventsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.EventScalarFieldEnum | Prisma.EventScalarFieldEnum[]
+}
+
+/**
+ * Organizer.user
+ */
+export type Organizer$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

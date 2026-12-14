@@ -7,4 +7,5 @@ export type DbOrganizer = {
   website: string;
   image: string;
   locationId: number;
+  userId: string | null;
 };

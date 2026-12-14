@@ -1,4 +1,3 @@
-import { useParams } from "react-router-dom";
 import Button from "../../common/button/Button";
 import EventArticle from "../../common/event-article/EventArticle";
 import SearchForm from "./saved-events-forms/SearchForm";
@@ -7,17 +6,15 @@ import CategoryForm from "./saved-events-forms/CategoryForm";
 import { useSavedEvents } from "../../../hooks/useSavedEvents";
 
 export default function SavedEvents() {
-    // Convert userId into a number
-    const { userId: userIdParam } = useParams<{ userId: string }>();
-    const userId: number | undefined = userIdParam ? Number(userIdParam) : undefined;
-
-    const { 
+    const {
+        isLoaded,
+        isSignedIn,
         savedEvents,
         filteredSavedEvents,
         setSearchTerm,
         setCategoryFilters,
         removeSavedEvent
-    } = useSavedEvents(userId);
+    } = useSavedEvents();
 
     // Derive categories from saved events
     const categories: (string | undefined)[] = [
@@ -59,10 +56,10 @@ export default function SavedEvents() {
                     )}
 
                     {/* Empty list messaging */}
-                    {filteredSavedEvents.length === 0 && (
+                    {isLoaded && filteredSavedEvents.length === 0 && (
                         <p className="muted-text">
                             {
-                                !userId 
+                                !isSignedIn
                                 ? "You must be logged in to see saved events."
                                 : savedEvents.length === 0
                                     ? "You don't have any saved events."

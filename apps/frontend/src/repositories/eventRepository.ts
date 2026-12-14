@@ -17,21 +17,24 @@ export const eventRepository = {
     return readJson<Event>(response);
   },
 
-  async add(input: NewEventInput): Promise<Event> {
+  async add(input: NewEventInput, token: string): Promise<Event> {
     const response = await fetch(endpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(input),
     });
-
     return readJson<Event>(response);
   },
 
-  async remove(id: number): Promise<boolean> {
+  async remove(id: number, token: string): Promise<boolean> {
     const response = await fetch(`${endpoint}/${id}`, {
       method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     });
 
     if (response.status === 404) return false;

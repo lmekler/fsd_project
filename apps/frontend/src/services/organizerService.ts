@@ -45,7 +45,8 @@ export const organizerService = {
     },
 
     async addOrganizer(
-        input: CreateOrganizer
+        input: CreateOrganizer,
+        token: string
     ): Promise<Organizer> {
         const organizerInput: CreateOrganizer = {
             ...input
@@ -53,10 +54,10 @@ export const organizerService = {
 
         validateOrganizer(organizerInput);
 
-        return organizerRepository.add(organizerInput);
+        return organizerRepository.add(organizerInput, token);
     },
 
-    async removeOrganizer(id: number): Promise<void> {
-        return await organizerRepository.remove(id);
+    async removeOrganizer(id: number, token: string): Promise<void> {
+        return await organizerRepository.remove(id, token);
     },
 };
