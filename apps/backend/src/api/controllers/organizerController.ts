@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from "express";
 import type { CreateOrganizer, Organizer } from "@shared/types/organizer";
 import { organizerService } from "../services/organizerService";
 import { HTTP_STATUS } from "../constants/httpConstants";
+import { getAuth } from "@clerk/express";
 
 export async function getAll(
     _req: Request,
@@ -23,9 +24,18 @@ export async function add(
     next: NextFunction
 ): Promise<void> {
     try {
+        const { userId } = getAuth(req);
+
+        if (!userId) {
+            res.status(401).json({
+                message: "You must be logged in."
+            });
+            return
+        }
+
         const organizer = req.body as CreateOrganizer;
         const newOrganizer: Organizer = 
-            await organizerService.addOrganizer(organizer);
+            await organizerService.addOrganizer(organizer, userId);
 
         res.status(HTTP_STATUS.CREATED).json(newOrganizer);
     } catch (error) {
@@ -38,6 +48,14 @@ export async function remove(
     res: Response
 ): Promise<void> {
     try {
+        const { userId } = getAuth(req);
+
+        if (!userId) {
+            res.status(401).json({
+                message: "You must be logged in."
+            });
+        }
+
         const organizerId: number = Number(req.params.id);
         await organizerService.removeOrganizer(organizerId);
 
