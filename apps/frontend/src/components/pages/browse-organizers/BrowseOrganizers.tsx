@@ -215,6 +215,8 @@ function Organizers() {
                     </Show>
 
                     <Show when="signed-out">
+                        <p className="muted-text mb-4 flex flex-col gap-1">You must be logged in to create an organizer</p>
+
                         <SignInButton mode="modal">
                             <button className="rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200 hover:text-primary">
                                 Log In
