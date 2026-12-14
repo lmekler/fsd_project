@@ -7,8 +7,9 @@ import { OrganizerList } from "./organizer-list/OrganizerList";
 import { 
   Show,
   SignInButton,
-  SignUpButton
-} from "@clerk/react"; 
+  SignUpButton,
+  useAuth
+} from "@clerk/react";
 
 function Organizers() {
     const {
@@ -62,6 +63,8 @@ function Organizers() {
     async function handleAddOrganizer(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
+        const { userId } = useAuth();
+
         const newOrganizer: CreateOrganizer = {
             name: formData.name,
             description: formData.description,
@@ -69,6 +72,7 @@ function Organizers() {
             email: formData.email,
             phone: formData.phone,
             image: formData.image,
+            userId: userId ?? undefined,
             location: {
                 address: formData.location.address,
                 city: formData.location.city,
