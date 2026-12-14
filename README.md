@@ -115,5 +115,6 @@ npx prisma db seed
 To run the application, **run the following command at the project root**:
 
 ```bash
+cd ../..
 npm run dev
 ```
