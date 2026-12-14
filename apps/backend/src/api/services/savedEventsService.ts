@@ -27,6 +27,7 @@ function toEvent(event: DbEventWithRelations): Event {
     capacity: event.capacity ?? undefined,
     organizer: {
       ...event.organizer,
+      userId: event.organizer.userId ?? undefined,
       email: event.organizer.email ?? undefined,
       location: toLocation(event.organizer.location),
     },
