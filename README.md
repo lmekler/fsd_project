@@ -58,7 +58,7 @@ npm install
 
 ### Clerk Set Up
 
-[Create a Clerk account](https://clerk.com) and create a new Project. During set up, you can select different sign-in options. Once created, go to the **API** section, copy and paste your `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` to put in your `.env` file inside `apps/backend`. Only put your publishable key in your `.env` file inside `apps/frontend` under the variable `VITE_CLERK_PUBLISHABLE_KEY`.
+[Create a Clerk account](https://clerk.com) and create a new Project. During set up, you can select different sign-in options. Once created, go to the **API** section, copy and paste your `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` to put in your `.env` file inside `apps/backend`. Only put your `CLERK_PUBLISHABLE_KEY` in your `.env` file inside `apps/frontend`.
 
 ### Environment Variables
 
