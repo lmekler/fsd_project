@@ -8,7 +8,7 @@ export function useOrganizer() {
     const [loading, setLoading] = useState<boolean>(true);
     const [errors, setErrors] = useState<string | null>(null);
 
-    const { getToken, userId } = useAuth();
+    const { getToken } = useAuth();
 
     useEffect(() => {
         let ignore = false;
