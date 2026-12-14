@@ -28,3 +28,66 @@ Community Events Management Platform
 - Saved Events (Patrick)
 - Organizer Events (Chan)
 
+## Tech Stack
+
+**Frontend**: TypeScript, React, Vite
+
+**Backend**: TypeScript, Express, Prisma
+
+**Database**: Neon (PostgreSQL)
+
+**Auth**: Clerk
+
+## Local Setup
+
+To run the application on a local development environment, clone the repo to your machine:
+
+```bash
+git clone https://github.com/lmekler/fsd_project.git
+```
+
+Once cloned, run the following command in your project directory:
+
+```bash
+npm install
+```
+
+### Neon Set up
+
+[Create a Neon account](https://neon.com/) and create a new Project to host the database. After the project has been created, select **"Prefer to wire it up yourself?"** and copy the `DATABASE_URL` and `DATABASE_URL_POOLED` variables. Create a `.env` file inside `apps/backend` and paste your copied Neon variables in the file.
+
+### Clerk Set Up
+
+[Create a Clerk account](https://clerk.com) and create a new Project. During set up, you can select different sign-in options. Once created, go to the **API** section, copy and paste your `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` to put in your `.env` file inside `apps/backend`. Only put your publishable key in your `.env` file inside `apps/frontend` under the variable `VITE_CLERK_PUBLISHABLE_KEY`.
+
+### Environment Variables
+
+Your `apps/frontend` should have a `.env` file with the following variables:
+
+```env
+VITE_API_BASE_URL=http://localhost:3000
+CLERK_PUBLISHABLE_KEY=pk_test_key
+```
+
+Your `apps/backend` should have a `.env` file with the following variables:
+
+```env
+PORT=3000
+FRONTEND_URL=http://localhost:5173
+
+# Postgres - Neon
+DATABASE_URL="sample_url"
+DATABASE_URL_POOLED="sample_url"
+
+# Clerk
+CLERK_PUBLISHABLE_KEY=pk_test_key
+CLERK_SECRET_KEY=sk_test_key
+```
+
+### Running the application
+
+To run the application, run:
+
+```bash
+npm run dev
+```
