@@ -1,5 +1,6 @@
 import type { CreateOrganizer, Organizer } from "@shared/types/organizer";
 import { organizerRepository } from "../repositories/organizerRepository";
+import { userRepository } from "../repositories/userRepository";
 
 export const organizerService = {
     async getOrganizers(): Promise<Organizer[]> {
@@ -7,9 +8,12 @@ export const organizerService = {
     },
 
     async addOrganizer(
-        input: CreateOrganizer
+        input: CreateOrganizer,
+        userId: string,
     ): Promise<Organizer> {
-        return organizerRepository.add(input);
+        const user = await userRepository.findOrCreate(userId);
+
+        return organizerRepository.add(input, user.id);
     },
 
     async removeOrganizer(id: number): Promise<boolean> {

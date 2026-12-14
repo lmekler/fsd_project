@@ -30,11 +30,12 @@ export async function add(
             res.status(401).json({
                 message: "You must be logged in."
             });
+            return
         }
-        
+
         const organizer = req.body as CreateOrganizer;
         const newOrganizer: Organizer = 
-            await organizerService.addOrganizer(organizer);
+            await organizerService.addOrganizer(organizer, userId);
 
         res.status(HTTP_STATUS.CREATED).json(newOrganizer);
     } catch (error) {
