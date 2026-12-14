@@ -9,6 +9,7 @@ import type {
   DbSavedEventWithDetails,
 } from "../types/dbEvent";
 import { savedEventsRepository } from "../repositories/savedEventsRepository";
+import { userRepository } from "../repositories/userRepository";
 import { NotFoundError } from "../errors/errors";
 
 // Mapping functions - converts from DB Types to Shared Types
@@ -51,8 +52,9 @@ export const savedEventsService = {
   },
 
   async add(userId: string, eventId: number): Promise<SavedEventWithDetails> {
+    const user = await userRepository.findOrCreate(userId);
     const createdEvent: DbSavedEventWithDetails =
-      await savedEventsRepository.add(userId, eventId);
+      await savedEventsRepository.add(user.id, eventId);
 
     return toSavedEventWithDetails(createdEvent);
   },
