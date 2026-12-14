@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
+import { useAuth } from "@clerk/react";
 import { eventService } from "../services/eventService";
 import type { Event, NewEventInput } from "../types/event";
 
 export function useEvents() {
+  const { getToken } = useAuth();
+
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +41,12 @@ export function useEvents() {
     setError(null);
 
     try {
-      const event = await eventService.addEvent(input);
+      const token = await getToken();
+      if (!token) {
+        throw new Error("You must be logged in.");
+      }
+
+      const event = await eventService.addEvent(input, token);
 
       setEvents((current) => [...current, event]);
 
@@ -54,7 +62,12 @@ export function useEvents() {
     setError(null);
 
     try {
-      await eventService.removeEvent(id);
+      const token = await getToken();
+      if (!token) {
+        throw new Error("You must be logged in.");
+      }
+
+      await eventService.removeEvent(id, token);
 
       setEvents((current) => current.filter((event) => event.id !== id));
 

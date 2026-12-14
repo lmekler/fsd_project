@@ -38,7 +38,18 @@ export const organizerRepository = {
     return organizers;
   },
 
-  async getById(userId: string): Promise<Organizer | null> {
+  async getById(id: number): Promise<Organizer | null> {
+    const organizer = await prisma.organizer.findUnique({
+      where: { id },
+      include: {
+        location: true,
+      },
+    });
+
+    return organizer ? toOrganizer(organizer) : null;
+  },
+
+  async getByUserId(userId: string): Promise<Organizer | null> {
     const organizer = await prisma.organizer.findUnique({
       where: { userId },
       include: {

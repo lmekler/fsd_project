@@ -27,10 +27,12 @@ app.use(cors(corsOptions));
 
 // Clerk
 app.use(
-    clerkMiddleware({
-        authorizedParties: allowedOrigins.length ? allowedOrigins : ["http://localhost:5173"]
-    })
-)
+  clerkMiddleware({
+    authorizedParties: allowedOrigins.length
+      ? allowedOrigins
+      : ["http://localhost:5173"],
+  }),
+);
 
 // JSON parser
 app.use(express.json());
