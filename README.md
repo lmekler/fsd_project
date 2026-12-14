@@ -84,6 +84,32 @@ CLERK_PUBLISHABLE_KEY=pk_test_key
 CLERK_SECRET_KEY=sk_test_key
 ```
 
+### Seeding the database
+
+Before running the application, navigate to the backend directory:
+
+```bash
+cd apps/backend
+```
+
+Then, apply the migrations from Prisma:
+
+```bash
+npx prisma migrate dev
+```
+
+And run `prisma generate` to ensure the local application is up-to-date with types:
+
+```bash
+npx prisma generate
+```
+
+Finally, seed the database:
+
+```bash
+npx prisma db seed
+```
+
 ### Running the application
 
 To run the application, run:
