@@ -15,7 +15,7 @@ export interface Organizer {
 
 export type CreateOrganizer = Omit<
   Organizer,
-  "id" | "locationId" | "location"
+  "id" | "locationId" | "location" | "userId"
 > & {
   location: Omit<Location, "id">;
 };

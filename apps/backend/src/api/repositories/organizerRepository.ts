@@ -2,7 +2,6 @@ import type { CreateOrganizer, Organizer } from "@shared/types/organizer";
 import { prisma } from "../../db/prisma";
 import type { DbOrganizer } from "../types/dbOrganizer";
 import { locationRepository } from "./locationRepository";
-import { connect } from "node:http2";
 
 async function toOrganizer(organizer: DbOrganizer): Promise<Organizer> {
   const location = await locationRepository.getById(organizer.locationId);
@@ -62,7 +61,7 @@ export const organizerRepository = {
         email: input.email ?? null,
         image: input.image,
         locationId: location.id,
-        userId: userId,
+        userId: userId
       },
       include: {
         location: true,

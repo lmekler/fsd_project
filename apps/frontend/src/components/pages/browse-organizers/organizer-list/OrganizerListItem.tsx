@@ -1,4 +1,4 @@
-import { useUser } from "@clerk/react";
+import { useAuth } from "@clerk/react";
 import type { Organizer } from "../../../../types/organizer";
 import Button from "../../../common/button/Button";
 
@@ -11,7 +11,7 @@ export function OrganizerListItem({
   organizer,
   removeOrganizer
 }: OrganizerListItemProps) {
-    const { user } = useUser();
+    const { userId, isLoaded, isSignedIn } = useAuth();
 
     return (
         <section className="surface-card flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:justify-between" key={organizer.id}>
@@ -37,7 +37,7 @@ export function OrganizerListItem({
                     Location: {organizer.location.city}, {organizer.location.province}
                 </p>
 
-                {user?.id === organizer.userId && (
+                {isLoaded && isSignedIn && userId === organizer.userId && (
                     <Button 
                         variant="danger"
                         size="sm"
