@@ -6,8 +6,9 @@ import { useOrganizer } from "../../../hooks/useOrganizer";
 import { OrganizerList } from "./organizer-list/OrganizerList";
 import { 
   Show,
-  SignInButton
-} from "@clerk/react"; 
+  SignInButton,
+  SignUpButton
+} from "@clerk/react";
 
 function Organizers() {
     const {
@@ -214,12 +215,17 @@ function Organizers() {
                     </Show>
 
                     <Show when="signed-out">
-                        <section> 
-                            <p>You must be logged in.</p> 
-                            <SignInButton mode="modal"> 
-                                <button>Log In</button> 
-                            </SignInButton> 
-                        </section> 
+                        <SignInButton mode="modal">
+                            <button className="rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200 hover:text-primary">
+                                Log In
+                            </button>
+                        </SignInButton>
+
+                        <SignUpButton mode="modal">
+                            <button className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 active:scale-95">
+                                Sign Up
+                            </button>
+                        </SignUpButton>
                     </Show>
                 </section>
             </div>

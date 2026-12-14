@@ -49,7 +49,7 @@ export const organizerRepository = {
     return organizer ? toOrganizer(organizer) : null;
   },
 
-  async add(input: CreateOrganizer): Promise<Organizer> {
+  async add(input: CreateOrganizer, userId: string): Promise<Organizer> {
     const location = await locationRepository.getOrCreate(input.location);
 
     const organizer = await prisma.organizer.create({
@@ -61,6 +61,7 @@ export const organizerRepository = {
         email: input.email ?? null,
         image: input.image,
         locationId: location.id,
+        userId: userId
       },
       include: {
         location: true,
